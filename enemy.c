@@ -26,7 +26,13 @@ strcpy(enemies[0].name,"skeleton");
     enemies[2].x = 15;
     enemies[2].y = 15;
     enemies[2].alive = 1;
-
+strcpy(enemies[3].name, "Dungeon Boss");
+    enemies[3].health = 200;
+    enemies[3].damage = 25;
+    enemies[3].defence = 10;
+    enemies[3].x = 20;
+    enemies[3].y = 20;
+    enemies[3].alive = 1;
 
 
 
@@ -140,3 +146,4 @@ void enemyAttack(struct Enemy enemies[], int enemyIndex,
         printf("\nYour remaining health: %d\n", *playerHealth);
     }
 }
+
