@@ -3,3 +3,10 @@ struck enemy{
     char name [60];
 
 };
+
+struct enemy {
+
+char name [30];
+int health;
+
+};
