@@ -1,6 +1,6 @@
 
 struct enemy{
-    char name [60];
+    char name [30];
 
 };
 
