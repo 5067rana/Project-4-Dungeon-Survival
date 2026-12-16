@@ -9,4 +9,9 @@ struct enemy {
 char name [30];
 int health;
 int damage;
+
+int defence;
+
+
+
 };
