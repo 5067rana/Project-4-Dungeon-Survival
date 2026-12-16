@@ -1,7 +1,7 @@
 #include<stdio.h>
 #include<string.h
 #include "enemy.h>
-void createnemyies(struct Enemyenemies[]) 
+void createEnemies(struct Enemy enemies[]) 
 {
     strcpy(enemies[0].name,"Goblin");
     enemies[0].health = 30;
@@ -11,7 +11,7 @@ void createnemyies(struct Enemyenemies[])
     enemies[0].y = 5;
     enemies[0].alive = 1;
 
-strcpy(enemies[0].name,"Goblin");
+strcpy(enemies[0].name,"skeleton");
     enemies[1].health = 50;
     enemies[1].damage = 8;
     enemies[1].defence = 3;
