@@ -16,4 +16,5 @@ int x,y;
 int alive;
 }
 void shwonEnemies(strucy Enemy enemies[]);
+void moveEnemies(struct Enemy enemies[], int playerX, int playerY);
 #endif
