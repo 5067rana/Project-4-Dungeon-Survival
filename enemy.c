@@ -19,4 +19,12 @@ strcpy(enemies[0].name,"skeleton");
     enemies[1].y = 10;
     enemies[1].alive = 1;
 
+    strcpy(enemies[2].name, "Orc");
+    enemies[2].health = 100;
+    enemies[2].damage = 12;
+    enemies[2].defence = 5;
+    enemies[2].x = 15;
+    enemies[2].y = 15;
+    enemies[2].alive = 1;
+
 }
