@@ -79,34 +79,56 @@ void moveEnemies(struct Enemy enemies[], int playerX, int playerY)
 }
 
 
-void playerAttack(struct Enemy enemies[], int enemyIndex, int playerDamage)
+82  void playerAttack(struct Enemy enemies[], int enemyIndex, int playerDamage)
+83  {
+84      int damage;
+85
+86      if(enemies[enemyIndex].alive == 1)
+87      {
+88          damage = playerDamage - enemies[enemyIndex].defence;
+89
+90          if(damage < 1)
+91          {
+92              damage = 1;
+93          }
+94
+95          enemies[enemyIndex].health =
+96          enemies[enemyIndex].health - damage;
+97
+98          printf("\nYou attacked %s!", enemies[enemyIndex].name);
+99          printf("\nDamage: %d", damage);
+100         printf("\nRemaining Health: %d\n", enemies[enemyIndex].health);
+101
+102         if(enemies[enemyIndex].health <= 0)
+103         {
+104             enemies[enemyIndex].alive = 0;
+105             printf("\n%s has been defeated!\n", enemies[enemyIndex].name);
+106         }
+107     }
+108     else
+109     {
+110         printf("\nThis enemy is already defeated!\n");
+111     }
+112 }
+
+void enemyAttack(struct Enemy enemies[], int enemyIndex,
+                 int *playerHealth, int playerDefence)
 {
     int damage;
 
     if(enemies[enemyIndex].alive == 1)
     {
-        damage = playerDamage - enemies[enemyIndex].defence;
+        damage = enemies[enemyIndex].damage - playerDefence;
 
         if(damage < 1)
         {
             damage = 1;
         }
 
-        enemies[enemyIndex].health =
-        enemies[enemyIndex].health - damage;
+        *playerHealth = *playerHealth - damage;
 
-        printf("\nYou attacked %s!", enemies[enemyIndex].name);
+        printf("\n%s attacked you!", enemies[enemyIndex].name);
         printf("\nDamage: %d", damage);
-        printf("\nRemaining Health: %d\n", enemies[enemyIndex].health);
-
-        if(enemies[enemyIndex].health <= 0)
-        {
-            enemies[enemyIndex].alive = 0;
-            printf("\n%s has been defeated!\n", enemies[enemyIndex].name);
-        }
-    }
-    else
-    {
-        printf("\nThis enemy is already defeated!\n");
+        printf("\nYour remaining health: %d\n", *playerHealth);
     }
 }
