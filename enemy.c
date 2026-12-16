@@ -27,4 +27,28 @@ strcpy(enemies[0].name,"skeleton");
     enemies[2].y = 15;
     enemies[2].alive = 1;
 
+
+
+
+
+
+
+
+
+
+    void showEnemies(struct Enemy enemies[])
+{
+    int i;
+
+    for(i = 0; i < 3; i++)
+    {
+        if(enemies[i].alive == 1)
+        {
+            printf("\nEnemy: %s", enemies[i].name);
+            printf("\nHealth: %d", enemies[i].health);
+            printf("\nDamage: %d\n", enemies[i].damage);
+        }
+    }
+}
+
 }
