@@ -14,5 +14,6 @@ int defence;
 
 int x,y;
 int alive;
-
-};
+}
+void shwonEnemies(strucy Enemy enemies[]);
+#endi f
