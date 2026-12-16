@@ -13,5 +13,6 @@ int damage;
 int defence;
 
 int x,y;
+int alive;
 
 };
