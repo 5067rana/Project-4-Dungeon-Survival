@@ -132,6 +132,12 @@ void enemyAttack(struct Enemy enemies[], int enemyIndex,
 {
     int damage;
 
+    if(enemyIndex < 0 || enemyIndex >= 4)
+        return;
+
+    if(playerHealth == NULL)
+        return;
+
     if(enemies[enemyIndex].alive == 1)
     {
         damage = enemies[enemyIndex].damage - playerDefence;
@@ -139,11 +145,19 @@ void enemyAttack(struct Enemy enemies[], int enemyIndex,
         if(damage < 1)
             damage = 1;
 
+        if(enemyIndex == 3 && enemies[3].health <= 100)
+        {
+            damage = damage + 10;
+            printf("\nDungeon Boss uses POWER ATTACK!");
+        }
+
         *playerHealth -= damage;
+
+        if(*playerHealth < 0)
+            *playerHealth = 0;
 
         printf("\n%s attacked you!", enemies[enemyIndex].name);
         printf("\nDamage: %d", damage);
         printf("\nYour remaining health: %d\n", *playerHealth);
     }
 }
-
