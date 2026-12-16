@@ -14,5 +14,6 @@ void showEnemies(struct Enemy enemies[]);
 void createEnemies(struct Enemy enemies[]);
 void moveEnemies(struct Enemy enemies[], int playerX, int playerY);
 void playerAttack(struct Enemy enemies[], int enemyIndex, int playerDamage);
-
+void enemyAttack(struct Enemy enemies[], int enemyIndex,
+                 int *playerHealth, int playerDefence);
 #endif
