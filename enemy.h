@@ -1,5 +1,5 @@
 
-struck enemy{
+struct enemy{
     char name [60];
 
 };
