@@ -52,3 +52,28 @@ strcpy(enemies[0].name,"skeleton");
 }
 
 }
+
+
+
+void moveEnemies(struct Enemy enemies[], int playerX, int playerY)
+{
+    int i;
+
+    for(i = 0; i < 3; i++)
+    {
+        if(enemies[i].alive == 1)
+        {
+            if(enemies[i].x < playerX)
+                enemies[i].x++;
+
+            else if(enemies[i].x > playerX)
+                enemies[i].x--;
+
+            if(enemies[i].y < playerY)
+                enemies[i].y++;
+
+            else if(enemies[i].y > playerY)
+                enemies[i].y--;
+        }
+    }
+}
