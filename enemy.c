@@ -77,3 +77,36 @@ void moveEnemies(struct Enemy enemies[], int playerX, int playerY)
         }
     }
 }
+
+
+void playerAttack(struct Enemy enemies[], int enemyIndex, int playerDamage)
+{
+    int damage;
+
+    if(enemies[enemyIndex].alive == 1)
+    {
+        damage = playerDamage - enemies[enemyIndex].defence;
+
+        if(damage < 1)
+        {
+            damage = 1;
+        }
+
+        enemies[enemyIndex].health =
+        enemies[enemyIndex].health - damage;
+
+        printf("\nYou attacked %s!", enemies[enemyIndex].name);
+        printf("\nDamage: %d", damage);
+        printf("\nRemaining Health: %d\n", enemies[enemyIndex].health);
+
+        if(enemies[enemyIndex].health <= 0)
+        {
+            enemies[enemyIndex].alive = 0;
+            printf("\n%s has been defeated!\n", enemies[enemyIndex].name);
+        }
+    }
+    else
+    {
+        printf("\nThis enemy is already defeated!\n");
+    }
+}
