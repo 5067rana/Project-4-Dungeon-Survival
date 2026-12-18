@@ -53,7 +53,7 @@ void createEnemies(Enemy enemies[], int *enemyCount)
         enemies[3].damage = 25;
         enemies[3].defence = 10;
         enemies[3].x = 20;
-        enemies[3].y = 20;
+        enemies[3].y = 18;
         enemies[3].alive = 1;
     }
 
