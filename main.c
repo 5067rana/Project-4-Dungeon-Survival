@@ -93,7 +93,7 @@ int main(void) {
 
     Enemy enemies[MAX_ENEMIES];
     int enemyCount = 0;
-    createEnemies(enemies, &enemyCount);
+    createEnemies(enemies, &enemyCount, level);
 
     char statusMsg[256] = "Equipped Iron Sword (DMG +14).";
     char input[16];
@@ -201,7 +201,7 @@ int main(void) {
             if (!loadLevel(map, level, &px, &py)) return 1;
             player.x = px;
             player.y = py;
-            createEnemies(enemies, &enemyCount);
+            createEnemies(enemies, &enemyCount, level);
             snprintf(statusMsg, sizeof(statusMsg), "Descending to Floor %d...", level);
             continue;
         }

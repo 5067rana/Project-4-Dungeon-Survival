@@ -3,58 +3,60 @@
 #include <stdlib.h>
 #include "enemy.h"
 
-void createEnemies(Enemy enemies[], int *enemyCount)
+typedef struct
 {
-    int count = 4;
-    if (count > MAX_ENEMIES)
+    const char *name;
+    int x;
+    int y;
+} SpawnPoint;
+
+/* Spawn points for each floor (all verified floor tiles, away from the start).
+   A NULL name ends the list for that floor. The boss only appears on floor 3. */
+static const SpawnPoint spawnTable[MAX_LEVELS][3] = {
+    { {"Goblin", 15, 4},    {"Skeleton", 22, 15}, {NULL, 0, 0} },
+    { {"Goblin", 12, 3},    {"Skeleton", 15, 13}, {"Orc", 32, 3} },
+    { {"Skeleton", 12, 12}, {"Orc", 24, 14},      {"Dungeon Boss", 36, 14} }
+};
+
+/* Fills in health, damage and defence for the named enemy type. */
+static void setEnemyStats(Enemy *e, const char *name)
+{
+    strcpy(e->name, name);
+
+    if (strcmp(name, "Goblin") == 0)
     {
-        count = MAX_ENEMIES;
+        e->health = 30;  e->damage = 5;  e->defence = 2;
     }
+    else if (strcmp(name, "Skeleton") == 0)
+    {
+        e->health = 50;  e->damage = 8;  e->defence = 3;
+    }
+    else if (strcmp(name, "Orc") == 0)
+    {
+        e->health = 100; e->damage = 12; e->defence = 5;
+    }
+    else
+    {
+        e->health = 200; e->damage = 25; e->defence = 10;
+    }
+    e->alive = 1;
+}
+
+void createEnemies(Enemy enemies[], int *enemyCount, int level)
+{
+    int count = 0;
 
     memset(enemies, 0, sizeof(Enemy) * (size_t)MAX_ENEMIES);
 
-    if (count > 0)
+    if (level >= 1 && level <= MAX_LEVELS)
     {
-        strcpy(enemies[0].name, "Goblin");
-        enemies[0].health = 30;
-        enemies[0].damage = 5;
-        enemies[0].defence = 2;
-        enemies[0].x = 5;
-        enemies[0].y = 5;
-        enemies[0].alive = 1;
-    }
-
-    if (count > 1)
-    {
-        strcpy(enemies[1].name, "Skeleton");
-        enemies[1].health = 50;
-        enemies[1].damage = 8;
-        enemies[1].defence = 3;
-        enemies[1].x = 10;
-        enemies[1].y = 10;
-        enemies[1].alive = 1;
-    }
-
-    if (count > 2)
-    {
-        strcpy(enemies[2].name, "Orc");
-        enemies[2].health = 100;
-        enemies[2].damage = 12;
-        enemies[2].defence = 5;
-        enemies[2].x = 15;
-        enemies[2].y = 15;
-        enemies[2].alive = 1;
-    }
-
-    if (count > 3)
-    {
-        strcpy(enemies[3].name, "Dungeon Boss");
-        enemies[3].health = 200;
-        enemies[3].damage = 25;
-        enemies[3].defence = 10;
-        enemies[3].x = 20;
-        enemies[3].y = 18;
-        enemies[3].alive = 1;
+        for (int i = 0; i < 3 && spawnTable[level - 1][i].name != NULL; i++)
+        {
+            setEnemyStats(&enemies[count], spawnTable[level - 1][i].name);
+            enemies[count].x = spawnTable[level - 1][i].x;
+            enemies[count].y = spawnTable[level - 1][i].y;
+            count++;
+        }
     }
 
     if (enemyCount != NULL)
