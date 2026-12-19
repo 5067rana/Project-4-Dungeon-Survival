@@ -110,7 +110,7 @@ int main(void) {
                player.level, player.xp, player.xpToNextLevel, player.score);
 
         drawMapWithEnemies(map, enemies, enemyCount, player.x, player.y);
-        printf("Legend: @ = Player | # = Wall | . = Floor | $ = Treasure | ! = Item | > = Stairs | G/S/O/B = Enemies\n");
+        printf("Legend: @ = Player | # = Wall | . = Floor | $ = Treasure | ! = Item | > = Stairs | G/S/O/D = Enemies\n");
         printf("Commands: [w/a/s/d] move | [r] rest | [f] attack | [i] inv | [k] save | [l] load | [q] quit\n> ");
         fflush(stdout);
 
