@@ -1,7 +1,9 @@
-﻿#ifndef ENEMY_H
+#ifndef ENEMY_H
 #define ENEMY_H
 
 #include "game.h"
+
+/* Enemy management and combat functions */
 
 void showEnemies(const Enemy enemies[], int enemyCount);
 void createEnemies(Enemy enemies[], int *enemyCount);
