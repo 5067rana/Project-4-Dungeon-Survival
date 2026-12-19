@@ -1,0 +1,10 @@
+# Build output
+*.exe
+*.o
+
+# Local editor settings
+.vscode/
+
+# Files the game creates while running
+savegame.dat
+scores.txt
