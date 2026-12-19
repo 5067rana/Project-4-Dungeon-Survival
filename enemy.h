@@ -5,7 +5,7 @@
 #include "map.h"
 
 void showEnemies(const Enemy enemies[], int enemyCount);
-void createEnemies(Enemy enemies[], int *enemyCount);
+void createEnemies(Enemy enemies[], int *enemyCount, int level);
 void moveEnemies(Enemy enemies[], int enemyCount, int playerX, int playerY,
                  const char map[DUNGEON_H][DUNGEON_W + 1]);
 void playerAttack(Enemy enemies[], int enemyCount, int enemyIndex, int playerDamage);
