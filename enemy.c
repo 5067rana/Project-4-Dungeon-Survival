@@ -82,7 +82,29 @@ void showEnemies(const Enemy enemies[], int enemyCount)
     }
 }
 
-void moveEnemies(Enemy enemies[], int enemyCount, int playerX, int playerY)
+/* Returns 1 if an enemy may step onto (x, y): inside the map, not a wall,
+   not the player's tile and not occupied by another living enemy. */
+static int isEnemyTileFree(const char map[DUNGEON_H][DUNGEON_W + 1],
+                           const Enemy enemies[], int enemyCount, int self,
+                           int x, int y, int playerX, int playerY)
+{
+    if (x < 0 || x >= DUNGEON_W || y < 0 || y >= DUNGEON_H)
+        return 0;
+    if (map[y][x] == TILE_WALL)
+        return 0;
+    if (x == playerX && y == playerY)
+        return 0;
+    for (int j = 0; j < enemyCount; j++)
+    {
+        if (j != self && enemies[j].alive == 1 &&
+            enemies[j].x == x && enemies[j].y == y)
+            return 0;
+    }
+    return 1;
+}
+
+void moveEnemies(Enemy enemies[], int enemyCount, int playerX, int playerY,
+                 const char map[DUNGEON_H][DUNGEON_W + 1])
 {
     if (enemies == NULL || enemyCount <= 0)
         return;
@@ -92,23 +114,38 @@ void moveEnemies(Enemy enemies[], int enemyCount, int playerX, int playerY)
 
     for (int i = 0; i < enemyCount; i++)
     {
-        if (enemies[i].alive == 1)
+        if (enemies[i].alive != 1)
+            continue;
+
+        int dx = playerX - enemies[i].x;
+        int dy = playerY - enemies[i].y;
+        int distance = abs(dx) + abs(dy);
+
+        /* Idle if far away; already next to the player, so stay and fight */
+        if (distance > 5 || distance <= 1)
+            continue;
+
+        int stepX = (dx > 0) - (dx < 0);
+        int stepY = (dy > 0) - (dy < 0);
+
+        /* Move one tile along the longer axis first, else try the other axis */
+        if (abs(dx) >= abs(dy))
         {
-            int distance = abs(enemies[i].x - playerX)
-                         + abs(enemies[i].y - playerY);
-
-            if (distance <= 5)
-            {
-                if (enemies[i].x < playerX)
-                    enemies[i].x++;
-                else if (enemies[i].x > playerX)
-                    enemies[i].x--;
-
-                if (enemies[i].y < playerY)
-                    enemies[i].y++;
-                else if (enemies[i].y > playerY)
-                    enemies[i].y--;
-            }
+            if (stepX != 0 && isEnemyTileFree(map, enemies, enemyCount, i,
+                    enemies[i].x + stepX, enemies[i].y, playerX, playerY))
+                enemies[i].x += stepX;
+            else if (stepY != 0 && isEnemyTileFree(map, enemies, enemyCount, i,
+                    enemies[i].x, enemies[i].y + stepY, playerX, playerY))
+                enemies[i].y += stepY;
+        }
+        else
+        {
+            if (stepY != 0 && isEnemyTileFree(map, enemies, enemyCount, i,
+                    enemies[i].x, enemies[i].y + stepY, playerX, playerY))
+                enemies[i].y += stepY;
+            else if (stepX != 0 && isEnemyTileFree(map, enemies, enemyCount, i,
+                    enemies[i].x + stepX, enemies[i].y, playerX, playerY))
+                enemies[i].x += stepX;
         }
     }
 }

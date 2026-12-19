@@ -207,7 +207,7 @@ int main(void) {
         }
 
         if (res == MOVE_OK || res == MOVE_TREASURE || res == MOVE_ITEM) {
-            moveEnemies(enemies, enemyCount, px, py);
+            moveEnemies(enemies, enemyCount, px, py, map);
             int attacker = findNearestEnemy(enemies, enemyCount, px, py, 1);
             if (attacker != -1) {
                 int oldHp = player.hp;
