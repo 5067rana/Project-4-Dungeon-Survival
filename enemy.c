@@ -152,6 +152,14 @@ void moveEnemies(Enemy enemies[], int enemyCount, int playerX, int playerY,
     }
 }
 
+/* Random damage variation: each attack is changed by -DAMAGE_VARIANCE .. +DAMAGE_VARIANCE */
+#define DAMAGE_VARIANCE 3
+
+static int randomDamageRoll(void)
+{
+    return (rand() % (2 * DAMAGE_VARIANCE + 1)) - DAMAGE_VARIANCE;
+}
+
 void playerAttack(Enemy enemies[], int enemyCount, int enemyIndex, int playerDamage)
 {
     int damage;
@@ -164,7 +172,7 @@ void playerAttack(Enemy enemies[], int enemyCount, int enemyIndex, int playerDam
     {
         critical = rand() % 5;
 
-        damage = playerDamage - enemies[enemyIndex].defence;
+        damage = playerDamage + randomDamageRoll() - enemies[enemyIndex].defence;
         if (damage < 1)
             damage = 1;
 
@@ -207,7 +215,7 @@ void enemyAttack(const Enemy enemies[], int enemyCount, int enemyIndex,
 
     if (enemies[enemyIndex].alive == 1)
     {
-        damage = enemies[enemyIndex].damage - playerDefence;
+        damage = enemies[enemyIndex].damage + randomDamageRoll() - playerDefence;
         if (damage < 1)
             damage = 1;
 
