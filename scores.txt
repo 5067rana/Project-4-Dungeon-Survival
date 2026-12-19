@@ -1,0 +1,4 @@
+Player: Explorer | Level: 1 | XP: 25 | Score: 25 | Status: DEFEAT
+Player: Explorer | Level: 1 | XP: 35 | Score: 35 | Status: DEFEAT
+Player: Explorer | Level: 2 | XP: 30 | Score: 105 | Status: DEFEAT
+Player: Explorer | Level: 3 | XP: 0 | Score: 125 | Status: DEFEAT
