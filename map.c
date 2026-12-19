@@ -57,17 +57,45 @@ int loadLevel(char map[DUNGEON_H][DUNGEON_W + 1], int levelNumber,
     return 1;
 }
 
+/* ANSI colour codes used when drawing the dungeon */
+#define COLOR_RESET  "\x1b[0m"
+#define COLOR_WALL   "\x1b[90m"     /* grey           */
+#define COLOR_FLOOR  "\x1b[2;37m"   /* dim white      */
+#define COLOR_GOLD   "\x1b[93m"     /* yellow         */
+#define COLOR_ITEM   "\x1b[95m"     /* magenta        */
+#define COLOR_STAIRS "\x1b[96m"     /* cyan           */
+#define COLOR_PLAYER "\x1b[1;92m"   /* bold green     */
+#define COLOR_ENEMY  "\x1b[91m"     /* red            */
+
+/* Returns the colour code for a map character (enemy letters are red). */
+static const char *tileColor(char tile)
+{
+    if (tile == TILE_WALL)     return COLOR_WALL;
+    if (tile == TILE_FLOOR)    return COLOR_FLOOR;
+    if (tile == TILE_TREASURE) return COLOR_GOLD;
+    if (tile == TILE_ITEM)     return COLOR_ITEM;
+    if (tile == TILE_STAIRS)   return COLOR_STAIRS;
+    if (tile >= 'A' && tile <= 'Z') return COLOR_ENEMY;
+    return COLOR_RESET;
+}
+
 void drawMap(char map[DUNGEON_H][DUNGEON_W + 1], int px, int py)
 {
     int row, col;
+    const char *color;
+    char tile;
 
     for (row = 0; row < DUNGEON_H; row++) {
         for (col = 0; col < DUNGEON_W; col++) {
-            if (row == py && col == px)
-                putchar('@');
-            else
-                putchar(map[row][col]);
+            if (row == py && col == px) {
+                tile = '@';
+                color = COLOR_PLAYER;
+            } else {
+                tile = map[row][col];
+                color = tileColor(tile);
+            }
+            printf("%s%c", color, tile);
         }
-        putchar('\n');
+        printf("%s\n", COLOR_RESET);
     }
 }
