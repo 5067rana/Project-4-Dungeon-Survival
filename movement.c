@@ -56,16 +56,24 @@ int restPlayer(int *stamina, int maxStamina, int amount)
     return *stamina - before;
 }
 
-void printMoveMessage(MoveResult result)
+const char *getMoveMessage(MoveResult result)
 {
     switch (result) {
-        case MOVE_INVALID_KEY: printf("Invalid key! Use w/a/s/d, r to rest, q to quit.\n"); break;
-        case MOVE_OUT_OF_MAP:  printf("You cannot leave the dungeon!\n"); break;
-        case MOVE_WALL:        printf("That is a wall!\n"); break;
-        case MOVE_TOO_TIRED:   printf("You are too tired! Press r to rest.\n"); break;
-        case MOVE_TREASURE:    printf("You found treasure!\n"); break;
-        case MOVE_ITEM:        printf("You picked up an item!\n"); break;
-        case MOVE_STAIRS:      printf("You reached the stairs!\n"); break;
-        default: break;
+        case MOVE_INVALID_KEY: return "Invalid key! Use w/a/s/d, r to rest, q to quit.";
+        case MOVE_OUT_OF_MAP:  return "You cannot leave the dungeon!";
+        case MOVE_WALL:        return "That is a wall!";
+        case MOVE_TOO_TIRED:   return "You are too tired! Press r to rest.";
+        case MOVE_TREASURE:    return "You found treasure!";
+        case MOVE_ITEM:        return "You picked up an item!";
+        case MOVE_STAIRS:      return "You reached the stairs!";
+        default:               return "";
     }
+}
+
+void printMoveMessage(MoveResult result)
+{
+    const char *message = getMoveMessage(result);
+
+    if (message[0] != '\0')
+        printf("%s\n", message);
 }
