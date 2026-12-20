@@ -28,4 +28,7 @@ int restPlayer(int *stamina, int maxStamina, int amount);
 /* Prints a message that explains a MoveResult. */
 void printMoveMessage(MoveResult result);
 
+/* Returns the message text for a MoveResult (empty string if none). */
+const char *getMoveMessage(MoveResult result);
+
 #endif

@@ -181,6 +181,13 @@ int main(void) {
         player.x = px;
         player.y = py;
 
+        /* Tell the player why a move did not happen */
+        if (res == MOVE_INVALID_KEY || res == MOVE_OUT_OF_MAP ||
+            res == MOVE_WALL || res == MOVE_TOO_TIRED) {
+            snprintf(statusMsg, sizeof(statusMsg), "%s", getMoveMessage(res));
+            continue;
+        }
+
         if (res == MOVE_TREASURE) {
             Item gold = {"Dungeon Treasure", ITEM_TREASURE, {.goldValue = 25}, 0};
             addItem(&player, gold);
