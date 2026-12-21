@@ -29,4 +29,7 @@ void setGraphicsMode(int on);
 int isGraphicsMode(void);
 void printLegend(void);
 
+/* Chooses the wall colour for a floor: 1 blue, 2 green, 3 pink. */
+void setLevelTheme(int level);
+
 #endif
