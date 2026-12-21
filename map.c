@@ -59,7 +59,7 @@ int loadLevel(char map[DUNGEON_H][DUNGEON_W + 1], int levelNumber,
 
 /* ANSI colour codes used when drawing the dungeon */
 #define COLOR_RESET  "\x1b[0m"
-#define COLOR_WALL   "\x1b[90m"     /* grey           */
+#define COLOR_WALL   "\x1b[94m"     /* blue           */
 #define COLOR_FLOOR  "\x1b[2;37m"   /* dim white      */
 #define COLOR_GOLD   "\x1b[93m"     /* yellow         */
 #define COLOR_ITEM   "\x1b[95m"     /* magenta        */
@@ -79,6 +79,50 @@ static const char *tileColor(char tile)
     return COLOR_RESET;
 }
 
+static int graphicsMode = 0;   /* 0 = plain ASCII, 1 = blocks and pictures */
+
+void setGraphicsMode(int on)
+{
+    graphicsMode = on;
+}
+
+int isGraphicsMode(void)
+{
+    return graphicsMode;
+}
+
+/* Returns the picture for a tile in graphics mode. Every picture is two
+   terminal columns wide. The bytes are UTF-8, written as hex escapes so the
+   source file does not depend on its own encoding. */
+static const char *tileGlyph(char tile)
+{
+    switch (tile) {
+        case TILE_WALL:     return "\xE2\x96\x88\xE2\x96\x88";   /* two full blocks */
+        case TILE_TREASURE: return "\xF0\x9F\x92\xB0";           /* money bag       */
+        case TILE_ITEM:     return "\xF0\x9F\xA7\xAA";           /* potion          */
+        case TILE_STAIRS:   return "\xF0\x9F\x9A\xAA";           /* door            */
+        case '@':           return "\xF0\x9F\xA7\x99";           /* player          */
+        case 'G':           return "\xF0\x9F\x91\xBA";           /* Goblin          */
+        case 'S':           return "\xF0\x9F\x92\x80";           /* Skeleton        */
+        case 'O':           return "\xF0\x9F\x91\xB9";           /* Orc             */
+        case 'D':           return "\xF0\x9F\x90\x89";           /* Dungeon Boss    */
+        default:            return "  ";                         /* floor           */
+    }
+}
+
+void printLegend(void)
+{
+    if (graphicsMode)
+        printf("Legend: %s = Player | blue blocks = Wall | %s = Treasure | %s = Item | "
+               "%s = Stairs | %s%s%s%s = Enemies\n",
+               tileGlyph('@'), tileGlyph(TILE_TREASURE), tileGlyph(TILE_ITEM),
+               tileGlyph(TILE_STAIRS), tileGlyph('G'), tileGlyph('S'),
+               tileGlyph('O'), tileGlyph('D'));
+    else
+        printf("Legend: @ = Player | # = Wall | . = Floor | $ = Treasure | "
+               "! = Item | > = Stairs | G/S/O/D = Enemies\n");
+}
+
 void drawMap(char map[DUNGEON_H][DUNGEON_W + 1], int px, int py)
 {
     int row, col;
@@ -94,7 +138,10 @@ void drawMap(char map[DUNGEON_H][DUNGEON_W + 1], int px, int py)
                 tile = map[row][col];
                 color = tileColor(tile);
             }
-            printf("%s%c", color, tile);
+            if (graphicsMode)
+                printf("%s%s", color, tileGlyph(tile));
+            else
+                printf("%s%c", color, tile);
         }
         printf("%s\n", COLOR_RESET);
     }

@@ -110,14 +110,24 @@ int main(void) {
                player.level, player.xp, player.xpToNextLevel, player.score);
 
         drawMapWithEnemies(map, enemies, enemyCount, player.x, player.y);
-        printf("Legend: @ = Player | # = Wall | . = Floor | $ = Treasure | ! = Item | > = Stairs | G/S/O/D = Enemies\n");
-        printf("Commands: [w/a/s/d] move | [r] rest | [f] attack | [i] inv | [k] save | [l] load | [q] quit\n> ");
+        printLegend();
+        printf("Commands: [w/a/s/d] move | [r] rest | [f] attack | [i] inv | [k] save | [l] load | [g] graphics | [q] quit\n> ");
         fflush(stdout);
 
         if (scanf("%15s", input) != 1) break;
         char cmd = input[0];
         statusMsg[0] = '\0';
 
+        if (cmd == 'g' || cmd == 'G') {
+#ifdef _WIN32
+            if (!isGraphicsMode())
+                system("chcp 65001 > nul");   /* switch the console to UTF-8 */
+#endif
+            setGraphicsMode(!isGraphicsMode());
+            snprintf(statusMsg, sizeof(statusMsg), "%s",
+                     isGraphicsMode() ? "Graphics mode on." : "Graphics mode off.");
+            continue;
+        }
         if (cmd == 'q' || cmd == 'Q') {
             appendHighScore("scores.txt", &player, level, "QUIT");
             break;
