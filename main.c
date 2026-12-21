@@ -109,6 +109,7 @@ int main(void) {
                player.baseAttack, getEquippedWeaponDamage(&player), player.defense,
                player.level, player.xp, player.xpToNextLevel, player.score);
 
+        setLevelTheme(level);
         drawMapWithEnemies(map, enemies, enemyCount, player.x, player.y);
         printLegend();
         printf("Commands: [w/a/s/d] move | [r] rest | [f] attack | [i] inv | [k] save | [l] load | [g] graphics | [q] quit\n> ");

@@ -66,11 +66,28 @@ int loadLevel(char map[DUNGEON_H][DUNGEON_W + 1], int levelNumber,
 #define COLOR_STAIRS "\x1b[96m"     /* cyan           */
 #define COLOR_PLAYER "\x1b[1;92m"   /* bold green     */
 #define COLOR_ENEMY  "\x1b[91m"     /* red            */
+#define COLOR_WALL_2 "\x1b[92m"     /* green (floor 2) */
+#define COLOR_WALL_3 "\x1b[38;5;205m" /* pink (floor 3)  */
+
+static int currentLevel = 1;   /* floor being drawn, set by setLevelTheme() */
+
+void setLevelTheme(int level)
+{
+    currentLevel = level;
+}
+
+/* Wall colour for the current floor. */
+static const char *wallColor(void)
+{
+    if (currentLevel == 2) return COLOR_WALL_2;
+    if (currentLevel == 3) return COLOR_WALL_3;
+    return COLOR_WALL;
+}
 
 /* Returns the colour code for a map character (enemy letters are red). */
 static const char *tileColor(char tile)
 {
-    if (tile == TILE_WALL)     return COLOR_WALL;
+    if (tile == TILE_WALL)     return wallColor();
     if (tile == TILE_FLOOR)    return COLOR_FLOOR;
     if (tile == TILE_TREASURE) return COLOR_GOLD;
     if (tile == TILE_ITEM)     return COLOR_ITEM;
