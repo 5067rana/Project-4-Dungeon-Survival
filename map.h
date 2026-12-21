@@ -24,4 +24,9 @@ int loadLevel(char map[DUNGEON_H][DUNGEON_W + 1], int levelNumber,
 /* Prints the map with the player drawn as '@' at (px, py). */
 void drawMap(char map[DUNGEON_H][DUNGEON_W + 1], int px, int py);
 
+/* Graphics mode draws tiles as blocks and pictures (needs a UTF-8 terminal). */
+void setGraphicsMode(int on);
+int isGraphicsMode(void);
+void printLegend(void);
+
 #endif
