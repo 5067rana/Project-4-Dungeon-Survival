@@ -78,8 +78,8 @@ typedef struct {
 } Theme;
 
 static const Theme themes[3] = {
-    /* floor 1: forest - trees on dark grass */
-    { "Forest", "\x1b[32m", "\xF0\x9F\x8C\xB2", "\x1b[2;32m", "\x1b[48;5;22m", "  " },
+    /* floor 1: forest - brown trunks on dark grass */
+    { "Forest", "\x1b[38;5;94m", "\xE2\x96\x88\xE2\x96\x88", "\x1b[2;32m", "\x1b[48;5;22m", "  " },
     /* floor 2: sky - white clouds on a blue sky */
     { "Sky", "\x1b[97m", "\xE2\x96\x88\xE2\x96\x88", "\x1b[96m", "\x1b[48;5;75m", "  " },
     /* floor 3: lava - dark rock on glowing lava */
@@ -137,7 +137,7 @@ static const char *tileGlyph(char tile)
         case TILE_TREASURE: return "\xF0\x9F\x92\xB0";           /* money bag            */
         case TILE_ITEM:     return "\xF0\x9F\xA7\xAA";           /* potion               */
         case TILE_STAIRS:   return "\xF0\x9F\x9A\xAA";           /* door                 */
-        case '@':           return "\xF0\x9F\x9A\xB6";           /* player: walking person */
+        case '@':           return "\xF0\x9F\xA7\x8D";           /* player: standing person */
         case 'G':           return "\xF0\x9F\x91\xBA";           /* Goblin               */
         case 'S':           return "\xF0\x9F\x92\x80";           /* Skeleton: skull      */
         case 'O':           return "\xF0\x9F\x91\xB9";           /* Orc: ogre            */
