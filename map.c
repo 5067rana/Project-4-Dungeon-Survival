@@ -59,44 +59,40 @@ int loadLevel(char map[DUNGEON_H][DUNGEON_W + 1], int levelNumber,
 
 /* ANSI colour codes used when drawing the dungeon */
 #define COLOR_RESET  "\x1b[0m"
-#define COLOR_WALL   "\x1b[94m"     /* blue           */
-#define COLOR_FLOOR  "\x1b[2;37m"   /* dim white      */
 #define COLOR_GOLD   "\x1b[93m"     /* yellow         */
 #define COLOR_ITEM   "\x1b[95m"     /* magenta        */
 #define COLOR_STAIRS "\x1b[96m"     /* cyan           */
 #define COLOR_PLAYER "\x1b[1;92m"   /* bold green     */
 #define COLOR_ENEMY  "\x1b[91m"     /* red            */
-#define COLOR_WALL_2 "\x1b[92m"     /* green (floor 2) */
-#define COLOR_WALL_3 "\x1b[38;5;205m" /* pink (floor 3)  */
+#define GLYPH_FLAME  "\xF0\x9F\x94\xA5"   /* fire: the dragon's breath */
+
+/* One look for each floor. Colours are used in both views; the pictures and
+   the background colour are used in graphics mode. */
+typedef struct {
+    const char *name;        /* area name shown above the legend              */
+    const char *wallColor;   /* colour of walls                               */
+    const char *wallGlyph;   /* wall picture in graphics mode (2 columns)     */
+    const char *floorColor;  /* colour of floor tiles                         */
+    const char *floorBg;     /* background colour of every tile (graphics)    */
+    const char *floorGlyph;  /* floor picture in graphics mode (2 columns)    */
+} Theme;
+
+static const Theme themes[3] = {
+    /* floor 1: forest - trees on dark grass */
+    { "Forest", "\x1b[32m", "\xF0\x9F\x8C\xB2", "\x1b[2;32m", "\x1b[48;5;22m", "  " },
+    /* floor 2: sky - white clouds on a blue sky */
+    { "Sky", "\x1b[97m", "\xE2\x96\x88\xE2\x96\x88", "\x1b[96m", "\x1b[48;5;75m", "  " },
+    /* floor 3: lava - dark rock on glowing lava */
+    { "Lava", "\x1b[90m", "\xE2\x96\x88\xE2\x96\x88", "\x1b[38;5;208m", "\x1b[48;5;52m", "~~" }
+};
 
 static int currentLevel = 1;   /* floor being drawn, set by setLevelTheme() */
+static int graphicsMode = 0;   /* 0 = plain ASCII, 1 = blocks and pictures  */
 
 void setLevelTheme(int level)
 {
     currentLevel = level;
 }
-
-/* Wall colour for the current floor. */
-static const char *wallColor(void)
-{
-    if (currentLevel == 2) return COLOR_WALL_2;
-    if (currentLevel == 3) return COLOR_WALL_3;
-    return COLOR_WALL;
-}
-
-/* Returns the colour code for a map character (enemy letters are red). */
-static const char *tileColor(char tile)
-{
-    if (tile == TILE_WALL)     return wallColor();
-    if (tile == TILE_FLOOR)    return COLOR_FLOOR;
-    if (tile == TILE_TREASURE) return COLOR_GOLD;
-    if (tile == TILE_ITEM)     return COLOR_ITEM;
-    if (tile == TILE_STAIRS)   return COLOR_STAIRS;
-    if (tile >= 'A' && tile <= 'Z') return COLOR_ENEMY;
-    return COLOR_RESET;
-}
-
-static int graphicsMode = 0;   /* 0 = plain ASCII, 1 = blocks and pictures */
 
 void setGraphicsMode(int on)
 {
@@ -108,33 +104,57 @@ int isGraphicsMode(void)
     return graphicsMode;
 }
 
+/* Theme of the floor being drawn (floor 1 if the number is out of range). */
+static const Theme *theme(void)
+{
+    int index = currentLevel - 1;
+
+    if (index < 0 || index > 2)
+        index = 0;
+    return &themes[index];
+}
+
+/* Returns the colour code for a map character (enemy letters are red). */
+static const char *tileColor(char tile)
+{
+    if (tile == TILE_WALL)     return theme()->wallColor;
+    if (tile == TILE_FLOOR)    return theme()->floorColor;
+    if (tile == TILE_TREASURE) return COLOR_GOLD;
+    if (tile == TILE_ITEM)     return COLOR_ITEM;
+    if (tile == TILE_STAIRS)   return COLOR_STAIRS;
+    if (tile >= 'A' && tile <= 'Z') return COLOR_ENEMY;
+    return COLOR_RESET;
+}
+
 /* Returns the picture for a tile in graphics mode. Every picture is two
    terminal columns wide. The bytes are UTF-8, written as hex escapes so the
    source file does not depend on its own encoding. */
 static const char *tileGlyph(char tile)
 {
     switch (tile) {
-        case TILE_WALL:     return "\xE2\x96\x88\xE2\x96\x88";   /* two full blocks */
-        case TILE_TREASURE: return "\xF0\x9F\x92\xB0";           /* money bag       */
-        case TILE_ITEM:     return "\xF0\x9F\xA7\xAA";           /* potion          */
-        case TILE_STAIRS:   return "\xF0\x9F\x9A\xAA";           /* door            */
-        case '@':           return "\xF0\x9F\xA7\x99";           /* player          */
-        case 'G':           return "\xF0\x9F\x91\xBA";           /* Goblin          */
-        case 'S':           return "\xF0\x9F\x92\x80";           /* Skeleton        */
-        case 'O':           return "\xF0\x9F\x91\xB9";           /* Orc             */
-        case 'D':           return "\xF0\x9F\x90\x89";           /* Dungeon Boss    */
-        default:            return "  ";                         /* floor           */
+        case TILE_WALL:     return theme()->wallGlyph;
+        case TILE_FLOOR:    return theme()->floorGlyph;
+        case TILE_TREASURE: return "\xF0\x9F\x92\xB0";           /* money bag            */
+        case TILE_ITEM:     return "\xF0\x9F\xA7\xAA";           /* potion               */
+        case TILE_STAIRS:   return "\xF0\x9F\x9A\xAA";           /* door                 */
+        case '@':           return "\xF0\x9F\x9A\xB6";           /* player: walking person */
+        case 'G':           return "\xF0\x9F\x91\xBA";           /* Goblin               */
+        case 'S':           return "\xF0\x9F\x92\x80";           /* Skeleton: skull      */
+        case 'O':           return "\xF0\x9F\x91\xB9";           /* Orc: ogre            */
+        case 'D':           return "\xF0\x9F\x90\x89";           /* Dungeon Boss: dragon */
+        default:            return "  ";
     }
 }
 
 void printLegend(void)
 {
+    printf("Area: %s (floor %d)\n", theme()->name, currentLevel);
     if (graphicsMode)
-        printf("Legend: %s = Player | blue blocks = Wall | %s = Treasure | %s = Item | "
-               "%s = Stairs | %s%s%s%s = Enemies\n",
+        printf("Legend: %s = You | %s = Treasure | %s = Item | %s = Stairs | "
+               "%s Goblin %s Skeleton %s Orc %s%s Boss\n",
                tileGlyph('@'), tileGlyph(TILE_TREASURE), tileGlyph(TILE_ITEM),
                tileGlyph(TILE_STAIRS), tileGlyph('G'), tileGlyph('S'),
-               tileGlyph('O'), tileGlyph('D'));
+               tileGlyph('O'), tileGlyph('D'), GLYPH_FLAME);
     else
         printf("Legend: @ = Player | # = Wall | . = Floor | $ = Treasure | "
                "! = Item | > = Stairs | G/S/O/D = Enemies\n");
@@ -156,9 +176,17 @@ void drawMap(char map[DUNGEON_H][DUNGEON_W + 1], int px, int py)
                 color = tileColor(tile);
             }
             if (graphicsMode)
-                printf("%s%s", color, tileGlyph(tile));
+                printf("%s%s%s%s", theme()->floorBg, color, tileGlyph(tile), COLOR_RESET);
             else
                 printf("%s%c", color, tile);
+
+            /* The Dungeon Boss is drawn two tiles wide: the dragon breathes fire
+               onto the free floor tile to its right (display only). */
+            if (graphicsMode && tile == 'D' && col + 1 < DUNGEON_W &&
+                map[row][col + 1] == TILE_FLOOR && !(row == py && col + 1 == px)) {
+                printf("%s%s%s", theme()->floorBg, GLYPH_FLAME, COLOR_RESET);
+                col++;
+            }
         }
         printf("%s\n", COLOR_RESET);
     }
